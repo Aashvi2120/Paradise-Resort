@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Paradise Shores Login
+    </title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='login.css') }}">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="bg-overlay"></div>
+
+<!-- =====================================================
+     LOGIN CONTAINER
+===================================================== -->
+
+<div class="login-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="login-left">
+
+        <div class="brand">
+
+            <h1>
+                Paradise Shores
+            </h1>
+
+            <p>
+                Experience luxury beyond imagination.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="login-right">
+
+        <div class="login-box">
+
+            <p class="login-tag">
+                ✦ WELCOME BACK ✦
+            </p>
+
+            <h2>
+                Sign In
+            </h2>
+
+            <p class="login-subtitle">
+
+                Login to access your luxury
+                resort bookings and experiences.
+
+            </p>
+
+            <!-- LOGIN FORM -->
+
+            <form action="/"
+                  method="POST">
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Email Address"
+                           required>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Password"
+                           required>
+
+                </div>
+
+                <!-- OPTIONS -->
+
+                <div class="login-options">
+
+                    <label>
+
+                        <input type="checkbox">
+
+                        Remember Me
+
+                    </label>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button type="submit"
+                        class="login-btn">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+
+                <span>
+                    OR
+                </span>
+
+            </div>
+
+            <!-- SOCIAL LOGIN -->
+
+            <div class="social-buttons">
+
+                <button class="social-btn">
+
+                    <i class="fab fa-google"></i>
+
+                </button>
+
+                <button class="social-btn">
+
+                    <i class="fab fa-facebook-f"></i>
+
+                </button>
+
+                <button class="social-btn">
+
+                    <i class="fab fa-apple"></i>
+
+                </button>
+
+            </div>
+
+            <!-- SIGNUP -->
+
+            <p class="signup-text">
+
+                Don't have an account?
+
+                <a href="/signup">
+                    Create Account
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

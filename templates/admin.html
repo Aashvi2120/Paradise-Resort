@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Paradise Shores Admin
+    </title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>
+            Paradise Shores
+        </h2>
+
+        <p>
+            Admin Dashboard
+        </p>
+
+    </div>
+
+    <!-- MENU -->
+
+    <ul class="sidebar-menu">
+
+        <li class="menu-item active"
+            data-section="dashboard-section">
+
+            <i class="fas fa-chart-line"></i>
+
+            Dashboard
+
+        </li>
+
+        <li class="menu-item"
+            data-section="reservation-section">
+
+            <i class="fas fa-calendar-check"></i>
+
+            Reservations
+
+        </li>
+
+        <li class="menu-item"
+            data-section="guest-section">
+
+            <i class="fas fa-users"></i>
+
+            Guests
+
+        </li>
+
+        <li class="menu-item"
+            data-section="room-section">
+
+            <i class="fas fa-bed"></i>
+
+            Rooms
+
+        </li>
+
+        <li class="menu-item"
+            data-section="billing-section">
+
+            <i class="fas fa-receipt"></i>
+
+            Billing
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>
+                Resort Management Dashboard
+            </h1>
+
+            <p>
+                Monitor live booking activity and guests
+            </p>
+
+        </div>
+
+        <div class="admin-profile">
+
+            <img src="https://i.pravatar.cc/100"
+                 alt="admin">
+
+            <div>
+
+                <h4>
+                    Resort Admin
+                </h4>
+
+                <p>
+                    Administrator
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         DASHBOARD SECTION
+    ===================================================== -->
+
+    <div id="dashboard-section"
+         class="content-section active-section">
+
+        <!-- STATS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p>
+                        Total Reservations
+                    </p>
+
+                    <h2>
+                        {{ reservations|length }}
+                    </h2>
+
+                </div>
+
+                <i class="fas fa-calendar-check"></i>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p>
+                        Active Guests
+                    </p>
+
+                    <h2>
+                        248
+                    </h2>
+
+                </div>
+
+                <i class="fas fa-users"></i>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p>
+                        Revenue
+                    </p>
+
+                    <h2>
+                        ₹8.2L
+                    </h2>
+
+                </div>
+
+                <i class="fas fa-wallet"></i>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p>
+                        Luxury Suites
+                    </p>
+
+                    <h2>
+                        48
+                    </h2>
+
+                </div>
+
+                <i class="fas fa-hotel"></i>
+
+            </div>
+
+        </div>
+
+        <!-- GRID -->
+
+        <div class="dashboard-grid">
+
+            <!-- LIVE BOOKINGS -->
+
+            <div class="table-card">
+
+                <div class="card-header">
+
+                    <h3>
+                        Live Booking Updates
+                    </h3>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Guest</th>
+                                <th>Room</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Total</th>
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for reservation in reservations %}
+
+                            <tr>
+
+                                <td>
+                                    #{{ reservation[0] }}
+                                </td>
+
+                                <td>
+                                    {{ reservation[1] }}
+                                </td>
+
+                                <td>
+                                    {{ reservation[2] }}
+                                </td>
+
+                                <td>
+                                    {{ reservation[3] }}
+                                </td>
+
+                                <td>
+                                    {{ reservation[4] }}
+                                </td>
+
+                                <td>
+                                    ₹{{ reservation[5] }}
+                                </td>
+
+                                <td>
+
+                                    {% if reservation[6] == 'Confirmed' %}
+
+                                    <span class="status confirmed">
+
+                                        Confirmed
+
+                                    </span>
+
+                                    {% elif reservation[6] == 'Pending' %}
+
+                                    <span class="status pending">
+
+                                        Pending
+
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="status checked">
+
+                                        {{ reservation[6] }}
+
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- NOTIFICATIONS -->
+
+            <div class="notification-card">
+
+                <div class="card-header">
+
+                    <h3>
+                        Notifications
+                    </h3>
+
+                </div>
+
+                <div class="notification-list">
+
+                    {% for reservation in reservations[:5] %}
+
+                    <div class="notification-item">
+
+                        <div class="notif-icon">
+
+                            <i class="fas fa-bell"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>
+
+                                {{ reservation[1] }}
+
+                            </h4>
+
+                            <p>
+
+                                New booking for
+                                {{ reservation[2] }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         RESERVATIONS SECTION
+    ===================================================== -->
+
+    <div id="reservation-section"
+         class="content-section">
+
+        <div class="table-card">
+
+            <div class="card-header">
+
+                <h3>
+                    All Reservations
+                </h3>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Guest</th>
+                            <th>Room</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Total</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for reservation in reservations %}
+
+                        <tr>
+
+                            <td>
+                                #{{ reservation[0] }}
+                            </td>
+
+                            <td>
+                                {{ reservation[1] }}
+                            </td>
+
+                            <td>
+                                {{ reservation[2] }}
+                            </td>
+
+                            <td>
+                                {{ reservation[3] }}
+                            </td>
+
+                            <td>
+                                {{ reservation[4] }}
+                            </td>
+
+                            <td>
+                                ₹{{ reservation[5] }}
+                            </td>
+
+                            <td>
+
+                                {{ reservation[6] }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         GUEST SECTION
+    ===================================================== -->
+
+    <div id="guest-section"
+         class="content-section">
+
+        <div class="table-card">
+
+            <div class="card-header">
+
+                <h3>
+                    Guest Management
+                </h3>
+
+            </div>
+
+            <div class="notification-list">
+
+                {% for reservation in reservations %}
+
+                <div class="notification-item">
+
+                    <div class="notif-icon">
+
+                        <i class="fas fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            {{ reservation[1] }}
+                        </h4>
+
+                        <p>
+
+                            Staying in
+                            {{ reservation[2] }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         ROOM SECTION
+    ===================================================== -->
+
+    <div id="room-section"
+         class="content-section">
+
+        <div class="table-card">
+
+            <div class="card-header">
+
+                <h3>
+                    Room Management
+                </h3>
+
+            </div>
+
+            <p style="color:#cbd5e1; line-height:2;">
+
+                Luxury suites and rooms are dynamically
+                connected with Oracle SQL database.
+                Room availability and pricing can be
+                managed in real-time.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         BILLING SECTION
+    ===================================================== -->
+
+    <div id="billing-section"
+         class="content-section">
+
+        <div class="table-card">
+
+            <div class="card-header">
+
+                <h3>
+                    Billing & Revenue
+                </h3>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <p>
+                            Monthly Revenue
+                        </p>
+
+                        <h2>
+                            ₹12.5L
+                        </h2>
+
+                    </div>
+
+                    <i class="fas fa-wallet"></i>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <p>
+                            Pending Payments
+                        </p>
+
+                        <h2>
+                            ₹85K
+                        </h2>
+
+                    </div>
+
+                    <i class="fas fa-clock"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     JS
+===================================================== -->
+
+<script>
+
+const menuItems =
+document.querySelectorAll(".menu-item");
+
+const sections =
+document.querySelectorAll(".content-section");
+
+menuItems.forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        menuItems.forEach(i =>
+            i.classList.remove("active")
+        );
+
+        item.classList.add("active");
+
+        const target =
+        item.dataset.section;
+
+        sections.forEach(section => {
+
+            section.classList.remove(
+                "active-section"
+            );
+
+        });
+
+        document
+        .getElementById(target)
+        .classList.add("active-section");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.bg-overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        135deg,
+        rgba(20,20,20,0.72),
+        rgba(198,165,103,0.35)
+    );
+
+    backdrop-filter:blur(6px);
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.login-container{
+
+    position:relative;
+    z-index:2;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+}
+
+/* =========================================
+   LEFT
+========================================= */
+
+.login-left{
+
+    flex:1;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:80px;
+}
+
+.brand h1{
+
+    font-size:5rem;
+    color:white;
+
+    font-family:'Playfair Display',serif;
+
+    margin-bottom:20px;
+}
+
+.brand p{
+
+    color:#f3ede3;
+
+    font-size:1.3rem;
+
+    max-width:500px;
+
+    line-height:1.8;
+}
+
+/* =========================================
+   RIGHT
+========================================= */
+
+.login-right{
+
+    width:520px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(25px);
+
+    border-left:1px solid rgba(255,255,255,0.15);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:50px;
+}
+
+/* =========================================
+   LOGIN BOX
+========================================= */
+
+.login-box{
+
+    width:100%;
+}
+
+.login-tag{
+
+    color:#e8d5af;
+
+    letter-spacing:3px;
+
+    margin-bottom:15px;
+
+    font-size:0.9rem;
+}
+
+.login-box h2{
+
+    color:white;
+
+    font-size:3rem;
+
+    margin-bottom:15px;
+
+    font-family:'Playfair Display',serif;
+}
+
+.login-subtitle{
+
+    color:#f5f1ea;
+
+    line-height:1.8;
+
+    margin-bottom:40px;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.input-group{
+
+    position:relative;
+
+    margin-bottom:25px;
+}
+
+.input-group i{
+
+    position:absolute;
+
+    left:20px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#e8d5af;
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:18px 20px 18px 55px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.12);
+
+    color:white;
+
+    font-size:1rem;
+
+    outline:none;
+
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.input-group input::placeholder{
+
+    color:#eee;
+}
+
+/* =========================================
+   OPTIONS
+========================================= */
+
+.login-options{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:30px;
+
+    color:white;
+
+    font-size:0.95rem;
+}
+
+.login-options a{
+
+    color:#e8d5af;
+
+    text-decoration:none;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.login-btn{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:#c6a567;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.4s;
+}
+
+.login-btn:hover{
+
+    transform:translateY(-5px);
+
+    background:#b6914c;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.divider{
+
+    text-align:center;
+
+    margin:35px 0;
+
+    position:relative;
+}
+
+.divider::before{
+
+    content:'';
+
+    position:absolute;
+
+    left:0;
+    top:50%;
+
+    width:100%;
+    height:1px;
+
+    background:rgba(255,255,255,0.15);
+}
+
+.divider span{
+
+    position:relative;
+
+    z-index:2;
+
+    background:transparent;
+
+    color:white;
+
+    padding:0 20px;
+}
+
+/* =========================================
+   SOCIAL
+========================================= */
+
+.social-buttons{
+
+    display:flex;
+    gap:15px;
+
+    justify-content:center;
+
+    margin-bottom:35px;
+}
+
+.social-btn{
+
+    width:60px;
+    height:60px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:rgba(255,255,255,0.12);
+
+    color:white;
+
+    font-size:1.1rem;
+
+    cursor:pointer;
+
+    transition:0.4s;
+}
+
+.social-btn:hover{
+
+    background:#c6a567;
+
+    transform:translateY(-5px);
+}
+
+/* =========================================
+   SIGNUP
+========================================= */
+
+.signup-text{
+
+    color:white;
+
+    text-align:center;
+}
+
+.signup-text a{
+
+    color:#e8d5af;
+
+    text-decoration:none;
+
+    font-weight:600;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:992px){
+
+    .login-left{
+        display:none;
+    }
+
+    .login-right{
+        width:100%;
+    }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Paradise Shores Signup
+    </title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='login.css') }}">
+
+</head>
+
+<body>
+
+<div class="bg-overlay"></div>
+
+<div class="login-container">
+
+    <!-- LEFT -->
+
+    <div class="login-left">
+
+        <div class="brand">
+
+            <h1>
+                Paradise Shores
+            </h1>
+
+            <p>
+                Create your luxury resort account
+                and unlock premium experiences.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="login-right">
+
+        <div class="login-box">
+
+            <p class="login-tag">
+                ✦ CREATE ACCOUNT ✦
+            </p>
+
+            <h2>
+                Sign Up
+            </h2>
+
+            <p class="login-subtitle">
+
+                Join Paradise Shores and enjoy
+                luxury experiences worldwide.
+
+            </p>
+
+            <!-- SIGNUP FORM -->
+
+            <form action="/signup"
+                  method="POST">
+
+                <!-- NAME -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input type="text"
+                           name="name"
+                           placeholder="Full Name"
+                           required>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Email Address"
+                           required>
+
+                </div>
+
+                <!-- PHONE -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input type="text"
+                           name="phone"
+                           placeholder="Phone Number"
+                           required>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Create Password"
+                           required>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button type="submit"
+                        class="login-btn">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+            <!-- LOGIN -->
+
+            <p class="signup-text">
+
+                Already have an account?
+
+                <a href="/">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,491 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#0f172a;
+
+    color:white;
+
+    display:flex;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+
+    width:280px;
+
+    height:100vh;
+
+    background:#111827;
+
+    padding:40px 30px;
+
+    position:fixed;
+
+    left:0;
+    top:0;
+}
+
+.logo h2{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:2rem;
+
+    margin-bottom:10px;
+}
+
+.logo p{
+
+    color:#9ca3af;
+
+    margin-bottom:50px;
+}
+
+.sidebar-menu{
+
+    list-style:none;
+}
+
+.sidebar-menu li{
+
+    padding:18px 20px;
+
+    border-radius:16px;
+
+    margin-bottom:15px;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.sidebar-menu li:hover,
+.sidebar-menu .active{
+
+    background:#c6a567;
+
+    color:#fff;
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main-content{
+
+    margin-left:280px;
+
+    width:100%;
+
+    padding:40px;
+}
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:40px;
+}
+
+.topbar h1{
+
+    font-size:2.5rem;
+
+    margin-bottom:10px;
+}
+
+.topbar p{
+
+    color:#cbd5e1;
+}
+
+.admin-profile{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:#1e293b;
+
+    padding:12px 18px;
+
+    border-radius:20px;
+}
+
+.admin-profile img{
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+}
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    margin-bottom:40px;
+}
+
+.stat-card{
+
+    background:#1e293b;
+
+    padding:30px;
+
+    border-radius:24px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    transition:0.4s;
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+}
+
+.stat-card p{
+
+    color:#cbd5e1;
+
+    margin-bottom:10px;
+}
+
+.stat-card h2{
+
+    font-size:2rem;
+}
+
+.stat-card i{
+
+    font-size:2.5rem;
+
+    color:#c6a567;
+}
+
+/* =====================================================
+   DASHBOARD GRID
+===================================================== */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:30px;
+}
+
+/* =====================================================
+   TABLE CARD
+===================================================== */
+
+.table-card,
+.notification-card{
+
+    background:#1e293b;
+
+    border-radius:24px;
+
+    padding:30px;
+}
+
+.card-header{
+
+    margin-bottom:25px;
+}
+
+.card-header h3{
+
+    font-size:1.5rem;
+}
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrapper{
+
+    overflow-x:auto;
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+thead{
+
+    background:#111827;
+}
+
+thead th{
+
+    padding:18px;
+
+    text-align:left;
+
+    color:#cbd5e1;
+}
+
+tbody tr{
+
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+tbody td{
+
+    padding:18px;
+}
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status{
+
+    padding:8px 15px;
+
+    border-radius:30px;
+
+    font-size:0.85rem;
+
+    font-weight:600;
+}
+
+.confirmed{
+
+    background:rgba(34,197,94,0.15);
+
+    color:#22c55e;
+}
+
+.pending{
+
+    background:rgba(249,115,22,0.15);
+
+    color:#f97316;
+}
+
+.checked{
+
+    background:rgba(59,130,246,0.15);
+
+    color:#3b82f6;
+}
+
+/* =====================================================
+   NOTIFICATIONS
+===================================================== */
+
+.notification-list{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:20px;
+}
+
+.notification-item{
+
+    display:flex;
+    gap:15px;
+
+    align-items:flex-start;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:#111827;
+}
+
+.notif-icon{
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    background:#c6a567;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+}
+
+.notification-item h4{
+
+    margin-bottom:6px;
+}
+
+.notification-item p{
+
+    color:#cbd5e1;
+
+    font-size:0.95rem;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1200px){
+
+    .stats-grid{
+
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-grid{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:992px){
+
+    .sidebar{
+
+        display:none;
+    }
+
+    .main-content{
+
+        margin-left:0;
+    }
+}
+
+@media(max-width:768px){
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .topbar{
+
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+}
+
+/* =====================================================
+   DYNAMIC CONTENT SECTIONS
+===================================================== */
+
+.content-section{
+
+    display:none;
+
+    animation:fadeIn 0.4s ease;
+}
+
+.active-section{
+
+    display:block;
+}
+
+/* =====================================================
+   FADE ANIMATION
+===================================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =====================================================
+   ACTIVE SIDEBAR ITEM
+===================================================== */
+
+.sidebar-menu .active{
+
+    background:#c6a567;
+
+    color:white;
+
+    box-shadow:
+    0 10px 25px rgba(198,165,103,0.3);
+}
+
+/* =====================================================
+   HOVER EFFECTS
+===================================================== */
+
+.sidebar-menu li{
+
+    transition:0.35s ease;
+}
+
+.sidebar-menu li:hover{
+
+    transform:translateX(5px);
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#c6a567;
+
+    border-radius:20px;
+}
